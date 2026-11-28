@@ -1,4 +1,5 @@
 // src/components/StatsSection.jsx
+"use client";
 
 import Image from "next/image";
 import { Card } from "@heroui/react";
@@ -8,6 +9,7 @@ import {
   PersonMagnifier,
   Star,
 } from "@gravity-ui/icons";
+import { motion } from "motion/react"
 
 const stats = [
   { value: "50K", label: "Active Jobs", Icon: Briefcase },
@@ -37,11 +39,15 @@ export default function StatsSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl">
-        <h2 className="mx-auto mb-8 max-w-2xl text-center text-2xl font-medium leading-snug tracking-tight text-white/80 sm:mb-9 sm:text-3xl">
-          Assisting over{" "}
-          <span className="text-white">15,000 job seekers</span>
-          <br className="hidden sm:block" /> find their dream positions.
-        </h2>
+        <div className="text-center">
+          <h2 className="mx-auto mb-8 max-w-2xl text-2xl font-medium leading-snug tracking-tight text-white/80 sm:mb-9 sm:text-3xl">
+            Assisting over{" "}
+            <span className="text-white">15,000 job seekers</span>
+            <br className="hidden sm:block" /> find their dream positions.
+          </h2>
+          <motion.p animate={{ rotate: 360 }}>Remote Jobs</motion.p>
+          <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }}>On-site Jobs</motion.p>
+        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map(({ value, label, Icon }) => (
