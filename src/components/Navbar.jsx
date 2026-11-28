@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSession } from "@/lib/auth-client";
+import { useSession, signOut } from "@/lib/auth-client";
+import { Button } from "@heroui/react";
 
 const links = [
   { label: "Browse Jobs", href: "/jobs" },
@@ -13,7 +14,13 @@ const links = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const {data:session, } = useSession(); // resume from here
+  const {data:session, isPending } = useSession();
+  // console.log("Session data in Navbar:", session, "Is Pending:", isPending);
+  const user = session?.user;
+
+  const handleSignout = async () => {
+    await signOut();
+  }
 
   function closeMenu() {
     setIsMenuOpen(false);
@@ -52,12 +59,19 @@ export default function Navbar() {
             <li aria-hidden="true" className="h-8 w-px bg-white/25" />
 
             <li>
-              <Link
+              {
+                user ?
+                <>
+                Hi, {user.name}!
+                <Button onClick={handleSignout} variant="ghost">Sign Out</Button>
+                </>
+                :
+                <Link
                 href="/auth/signin"
                 className="font-medium text-[#7167FF] transition hover:text-[#948DFF]"
               >
                 Sign In
-              </Link>
+              </Link>}
             </li>
 
             <li>
