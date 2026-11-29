@@ -9,7 +9,15 @@ import {
   PersonMagnifier,
   Star,
 } from "@gravity-ui/icons";
-import { motion } from "motion/react"
+import { motion } from "motion/react";
+import TypewriterText from "./TypewriterText";
+
+const typewriterWords = [
+  "Remote Jobs",
+  "On-site Jobs",
+  "Hybrid Jobs",
+  "Internships",
+];
 
 const stats = [
   { value: "50K", label: "Active Jobs", Icon: Briefcase },
@@ -45,8 +53,18 @@ export default function StatsSection() {
             <span className="text-white">15,000 job seekers</span>
             <br className="hidden sm:block" /> find their dream positions.
           </h2>
-          <motion.p animate={{ rotate: 360 }}>Remote Jobs</motion.p>
-          <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }}>On-site Jobs</motion.p>
+          <motion.p
+            className="mb-10 text-lg text-white/60 sm:mb-12 sm:text-xl"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            Discover{" "}
+            <TypewriterText
+              words={typewriterWords}
+              className="font-semibold text-white"
+            />
+          </motion.p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
