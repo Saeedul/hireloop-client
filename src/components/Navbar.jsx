@@ -15,7 +15,7 @@ const links = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const {data:session, isPending } = useSession();
-  // console.log("Session data in Navbar:", session, "Is Pending:", isPending);
+  console.log("Session data in Navbar:", session, "Is Pending:", isPending);
   const user = session?.user;
 
   const handleSignout = async () => {
