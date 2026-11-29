@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Description, Radio, RadioGroup } from "@heroui/react";
 
 import {
   Alert,
@@ -30,6 +31,7 @@ export default function SignUpPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
+  const [role, setRole] = useState("seeker");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -75,6 +77,7 @@ export default function SignUpPage() {
         name,
         email,
         password: form.password,
+        role,
         callbackURL: "/",
       });
 
@@ -229,6 +232,29 @@ export default function SignUpPage() {
                 Must be at least 8 characters.
               </p>
             </TextField>
+
+            {/* Role Selection */}
+            <div className="flex flex-col gap-4">
+              <Label>Subscription plan</Label>
+              <RadioGroup defaultValue="seeker" name="role" onChange={value => setRole(value)} orientation="horizontal">
+                <Radio value="seeker">
+                  <Radio.Content>
+                    <Radio.Control>
+                      <Radio.Indicator />
+                    </Radio.Control>
+                    Job Seeker
+                  </Radio.Content>
+                </Radio>
+                <Radio value="recruiter">
+                  <Radio.Content>
+                    <Radio.Control>
+                      <Radio.Indicator />
+                    </Radio.Control>
+                    Recruiter
+                  </Radio.Content>
+                </Radio>
+              </RadioGroup>
+            </div>
 
             {/* Error / Success feedback */}
             {message && (
